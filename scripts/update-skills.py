@@ -114,7 +114,7 @@ def enrich_descriptions(payload: dict, previous: dict) -> None:
             raise RuntimeError(f"No verified descriptions in {group}; keeping previous leaderboard")
         payload[group] = verified
     if omitted:
-        payload["methodology"] = payload.get("methodology", "") + f"；本次暂不展示 {omitted} 项未取得有效中文简介的技能"
+        raise RuntimeError(f"Incomplete Chinese descriptions for {omitted} skills; keeping previous leaderboard")
 
 
 def parse_skills(html: str) -> list[dict]:
@@ -288,9 +288,12 @@ def self_check() -> None:
     with patch(__name__ + ".fetch_html", side_effect=RuntimeError("offline")):
         enrich_descriptions(fresh, fresh)
         partial = {"official": [dict(fresh["official"][0]), {"url": "https://skills.sh/unknown"}], "community": []}
-        enrich_descriptions(partial, fresh)
-        assert len(partial["official"]) == 1
-        assert "1 项" in partial["methodology"]
+        try:
+            enrich_descriptions(partial, fresh)
+        except RuntimeError as error:
+            assert "1 skills" in str(error)
+        else:
+            raise AssertionError("Partial boards must not replace the previous snapshot")
         try:
             enrich_descriptions({"official": [{"url": "https://skills.sh/unknown"}], "community": []}, {})
         except RuntimeError:

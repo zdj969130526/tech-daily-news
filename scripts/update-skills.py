@@ -11,6 +11,7 @@ import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -55,6 +56,14 @@ def source_description(html: str) -> str:
     parser = DescriptionParser()
     parser.feed(html)
     text = " ".join((parser.structured_description or parser.description).split())
+    if re.match(r"Install the .+ skill for your AI agent", text, re.I):
+        # Site-hosted skills can have only an installation prompt in their meta tags.
+        # Use the publisher's introductory paragraph, never commands or code blocks.
+        body = html.partition(">SKILL.md</span>")[2]
+        intro = re.search(r"<h1\b[^>]*>[^\n]{1,600}?</h1>\s*<p>(.{1,1500}?)</p>", body, re.S)
+        if not intro or re.search(r"<(?:code|pre|script)\b|\bnpx\s", intro[1], re.I):
+            raise ValueError("Missing usable SKILL.md summary")
+        text = " ".join(unescape(re.sub(r"<[^>]*>", "", intro[1])).split())
     # Keep the first complete sentence, without splitting domains such as inference.sh.
     text = re.split(r"(?<=[.!?。！？])\s+", text, maxsplit=1)[0]
     if len(text) < 12 or text.endswith(("…", "...")) or len(text) > 600:
@@ -237,6 +246,14 @@ def enrich_costs(payload: dict) -> None:
 
 
 def self_check() -> None:
+    placeholder = '<meta name="description" content="Install the demo skill for your AI agent.">'
+    assert source_description(placeholder + '<span>SKILL.md</span><h1>Demo</h1><p>Convert audio &amp; video files.</p>') == "Convert audio & video files."
+    try:
+        source_description(placeholder)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("installation text is not a useful description")
     old = {'updatedAt': '2026-10-18T08:00:00+08:00', 'official': [
         {'url': 'https://skills.sh/one/a'}, {'url': 'https://skills.sh/two/b'},
         {'url': 'https://skills.sh/three/c'}, {'url': 'https://skills.sh/four/d'}]}

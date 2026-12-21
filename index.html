@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>科技数码资讯日报</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./github-hub.css?v=4">
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
         .gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
@@ -92,22 +93,63 @@
         </section>
         <script src="./codex-resets.js" defer></script>
 
-        <!-- AI Skills 周榜 -->
-        <section class="mb-12">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <h2 class="text-2xl font-bold flex items-center">
-                    <span class="mr-2">🧩</span> 本周热门 AI Skills
+        <section class="mb-12" id="github-hub" aria-labelledby="github-title">
+            <div class="gh-line">
+                <h2 id="github-title" class="text-2xl font-bold flex items-center gap-2">
+                    <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6z" fill="#c7d2fe"/></svg>
+                    工具发现
                 </h2>
+                <div class="gh-sources"><a id="gh-origin" href="https://skills.sh/" target="_blank" rel="noopener noreferrer">数据来源：Skills.sh ↗</a></div>
+            </div>
+            <div class="gh-line gh-toolbar" id="gh-toolbar" hidden>
+                <div class="gh-views" role="group" aria-label="按工具类型浏览">
+                    <button type="button" data-view="apps" aria-controls="gh-repos" aria-pressed="true">应用项目</button>
+                    <button type="button" data-view="skills" aria-controls="gh-skills" aria-pressed="false">AI 技能</button>
+                </div>
+                <div class="gh-controls" id="gh-controls">
+                    <div class="gh-nav" role="group" aria-label="应用榜单">
+                        <button type="button" data-board="trending" aria-pressed="true">趋势榜</button>
+                        <button type="button" data-board="most-popular" aria-pressed="false">人气榜</button>
+                        <button type="button" data-board="new-releases" aria-pressed="false">新发布</button>
+                    </div>
+                    <select id="gh-platform" aria-label="选择应用平台">
+                        <option value="macos">macOS</option><option value="windows">Windows</option>
+                        <option value="android">Android</option><option value="linux">Linux</option>
+                    </select>
+                </div>
+                <span id="gh-skill-scope" hidden>本周安装量 · 全平台</span>
+            </div>
+            <p id="gh-device-note" hidden></p>
+            <div id="gh-picks" hidden>
+                <div class="gh-line gh-kicker">
+                    <h3>创作工具精选 <span id="gh-context"></span></h3>
+                    <button id="gh-swap" type="button">换一组 <span aria-hidden="true">↻</span></button>
+                </div>
+                <div id="gh-featured" aria-live="polite"></div>
+            </div>
+            <div id="gh-repos" aria-live="polite" hidden>
+                <div class="gh-line gh-explain"><p id="gh-method">正在读取 Komi 榜单…</p><a id="gh-version" target="_blank" rel="noopener noreferrer"></a></div>
+                <div id="gh-panel" hidden>
+                    <div id="gh-board-title"></div>
+                    <ol id="gh-rows" aria-labelledby="gh-board-title"></ol>
+                </div>
+                <p class="gh-foot">★ 为仓库累计星标。点击费用标签查看依据，费用未核实不代表免费。</p>
+            </div>
+            <div id="gh-skills">
+            <div class="gh-line gh-explain">
+                <h3 class="font-semibold">本周热门 AI Skills</h3>
                 <span id="skills-hot-meta" class="text-xs text-gray-500 bg-white border border-gray-200 rounded-full px-3 py-1">等待数据源</span>
             </div>
             <p id="skills-hot-methodology" class="text-sm text-gray-500 mb-6">根据可核验的本周安装量排序</p>
-            <p class="text-xs text-gray-500 mb-4 leading-relaxed">费用标签：<span class="text-emerald-700">绿色 · 无额外服务费</span>　<span class="text-blue-700">蓝色 · 有免费额度</span>　<span class="text-amber-700">橙色 · 需付费</span>　灰色 · 待核实。点击标签查看依据；不含 AI 助手订阅及模型费用。</p>
+            <div class="gh-legend text-xs text-gray-500 mb-4 leading-relaxed"><span class="text-emerald-700">无额外服务费</span><span class="text-blue-700">有免费额度</span><span class="text-amber-700">需付费</span><span>费用待核实</span><span>点击费用标签查看依据，不含 AI 助手订阅及模型费用。</span></div>
             <div id="skills-hot" class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-stretch">
                 <div class="text-center text-gray-500 py-8 col-span-full">
                     <div class="loading">加载中...</div>
                 </div>
             </div>
+            </div>
         </section>
+        <script src="./github-hub.js?v=4" defer></script>
 
         <!-- 热榜部分 -->
         <section>
@@ -847,25 +889,49 @@
             }).format(Number(value) || 0);
         }
 
-        function renderSkillsRanking(items, { title, icon, theme }) {
+        const skillBriefs = {
+            'microsoft/azure-skills/microsoft-foundry': '在 Microsoft Foundry 中部署、评测和管理模型与智能体。',
+            'microsoft/azure-skills/azure-ai': '帮你接入和排查 Azure 搜索、语音、翻译及文档识别服务。',
+            'beltsh/superpowers/ai-video-generation': '从命令行调用多种视频模型，把创意生成短片。',
+            'beltsh/superpowers/ai-image-generation': '通过统一命令调用多种图像模型生成配图。',
+            'designed-by-ai/skills/design-mobile-apps': '用 Sleek 设计手机界面，再转成 React Native 或 HTML。',
+            'heygen-com/hyperframes/hyperframes': '把 HTML 页面做成讲解动画、字幕和可渲染的视频。',
+            'heygen-com/hyperframes/media-use': '为 HyperFrames 视频准备配音、音效、图片和字幕素材。',
+            'mattpocock/skills/grilling': '连续追问计划中的假设，找出还没想清楚的决策。',
+            'mattpocock/skills/grill-me': '通过问答逐步细化方案或设计。'
+        };
+
+        function rankingHeader({ title, icon, theme }, count) {
+            return `<div class="gh-rank-head" style="background:${theme}">
+                <span aria-hidden="true">${icon}</span><h4>${escapeHtml(title)}</h4>
+                <span>${count} 条</span>
+            </div>`;
+        }
+
+        function costDetails(cost, fallbackUrl = '') {
+            const kind = ['free','paid','subscription','quota'].includes(cost?.kind) ? cost.kind : 'unknown';
+            const url = sanitizeExternalUrl(cost?.url || fallbackUrl);
+            return `<details class="skill-cost skill-cost-${kind}">
+                <summary>${escapeHtml(cost?.label || '费用待核实')}</summary>
+                <p>${escapeHtml(cost?.note || '该来源的费用尚未核实，不能据此判断为免费。')}
+                    ${url ? `<a class="text-blue-600 underline" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${kind === 'unknown' ? '项目说明' : '查看依据'} ↗</a>` : ''}
+                    ${cost?.checkedAt ? `<span class="block mt-1">核验于 ${escapeHtml(cost.checkedAt)}</span>` : ''}
+                </p>
+            </details>`;
+        }
+
+        function renderSkillsRanking(items, header) {
             return `
                 <div class="skill-panel bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 h-full">
-                    <div class="px-4 py-3 text-white flex items-center justify-between gap-3" style="background: ${theme};">
-                        <div class="min-w-0 flex items-center gap-3">
-                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/15 text-sm">${icon}</span>
-                            <span class="font-bold">${escapeHtml(title)}</span>
-                        </div>
-                        <span class="text-xs font-medium px-2 py-1 rounded-full bg-white/20">${items.length} 条</span>
-                    </div>
+                    ${rankingHeader(header, items.length)}
                     <ol class="skill-list divide-y text-sm">
                         ${items.map((item, index) => {
                             const url = sanitizeExternalUrl(item.url);
                             const name = escapeHtml(item.name);
                             const source = escapeHtml(item.source);
+                            const brief = skillBriefs[item.source + '/' + item.name];
+                            const description = escapeHtml(item.description || '用途介绍待补充，可点击名称查看详情。');
                             const count = formatInstallCount(item.weeklyInstalls);
-                            const cost = item.cost || { kind: 'unknown', label: '费用待核实', note: '该来源的费用尚未核实。' };
-                            const costKind = ['free', 'paid', 'subscription', 'quota'].includes(cost.kind) ? cost.kind : 'unknown';
-                            const costUrl = sanitizeExternalUrl(cost.url);
                             const change = item.rankChange || {};
                             const delta = Number.isInteger(change.delta) ? change.delta : 0;
                             const changeKind = change.status === 'new' ? 'new' : change.status === 'compared' ? (delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat') : 'unknown';
@@ -882,16 +948,16 @@
                                     </div>
                                     <div class="skill-name">
                                         ${label}
-                                        <details class="skill-cost skill-cost-${costKind}">
-                                            <summary>${escapeHtml(cost.label)}</summary>
-                                            <p>${escapeHtml(cost.note)}
-                                                ${costUrl ? `<a class="text-blue-600 underline" href="${escapeHtml(costUrl)}" target="_blank" rel="noopener noreferrer">查看依据 ↗</a>` : ''}
-                                                ${cost.checkedAt ? `<span class="block mt-1">核验于 ${escapeHtml(cost.checkedAt)}</span>` : ''}
-                                            </p>
-                                        </details>
+                                        ${costDetails(item.cost, url)}
                                         <div class="text-xs text-gray-400 mt-1 truncate">${source}</div>
                                     </div>
-                                    <p class="skill-description">${escapeHtml(item.description || '用途介绍待补充，可点击名称查看详情。')}</p>
+                                    <div class="skill-description">
+                                        ${brief ? escapeHtml(brief) : description}
+                                        ${item.descriptionOriginal || brief ? `<details><summary>${brief ? '译文与原文' : '查看原文'}</summary>
+                                            ${brief ? `<p>${description}</p>` : ''}
+                                            <p>${escapeHtml(item.descriptionOriginal)}</p>
+                                        </details>` : ''}
+                                    </div>
                                     <div class="skill-installs text-right" title="本周安装 ${Number(item.weeklyInstalls) || 0} 次">
                                         <div class="font-bold text-gray-700">${count}</div>
                                         <div class="text-[11px] text-gray-400">本周安装</div>
@@ -963,21 +1029,24 @@
             return response.json();
         }
 
+        // 周榜和精选共用一个响应，避免两次请求拿到不同版本。
+        const skillsRequest = fetchJson('./data/skills-hot.json').catch(error => {
+            console.warn('AI Skills 周榜加载失败:', error);
+            return null;
+        });
+
         // 加载数据
         async function loadData() {
             try {
                 const [data, hotCache, skillsHot] = await Promise.all([
                     fetchJson('./data.json'),
                     fetchJson('./data/hot-cache.json'),
-                    fetchJson('./data/skills-hot.json').catch(error => {
-                        console.warn('AI Skills 周榜加载失败:', error);
-                        return null;
-                    })
+                    skillsRequest
                 ]);
 
                 // 更新时间
                 document.getElementById('update-time').textContent =
-                    '发布日历 × AI Skills × 热榜聚合 | 各板块更新时间见下方';
+                    '发布日历 × 工具发现 × 热榜聚合 | 各板块更新时间见下方';
                 document.getElementById('hot-cache-meta').textContent =
                     `最后更新时间 · ${hotCache.updatedAt || '暂未提供'}`;
 
@@ -990,6 +1059,10 @@
 
                 // 渲染热榜
                 renderHotLists(normalizeHotCache(hotCache));
+
+                if (location.hash === '#github-hub') {
+                    document.getElementById('github-hub').scrollIntoView();
+                }
 
             } catch (error) {
                 console.error('加载数据失败:', error);

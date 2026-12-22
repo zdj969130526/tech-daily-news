@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:20:19+08:00",
+  "updatedAt": "2026-12-22T08:40:37+08:00",
   "source": {
     "name": "Skills.sh"
   },
@@ -9,7 +9,7 @@
       "name": "agent-browser",
       "source": "vercel-labs/agent-browser",
       "weeklyInstalls": 140136,
-      "totalInstalls": 2169552,
+      "totalInstalls": 2189414,
       "url": "https://skills.sh/vercel-labs/agent-browser/agent-browser",
       "description": "用于 AI 代理的浏览器自动化 CLI。",
       "descriptionOriginal": "Browser automation CLI for AI agents.",
@@ -30,7 +30,7 @@
       "name": "find-skills",
       "source": "vercel-labs/skills",
       "weeklyInstalls": 87889,
-      "totalInstalls": 4889735,
+      "totalInstalls": 4896442,
       "url": "https://skills.sh/vercel-labs/skills/find-skills",
       "description": "帮助用户发现和安装代理技能。",
       "descriptionOriginal": "Helps users discover and install agent skills.",
@@ -51,7 +51,7 @@
       "name": "remotion-best-practices",
       "source": "remotion-dev/skills",
       "weeklyInstalls": 54679,
-      "totalInstalls": 1133575,
+      "totalInstalls": 1140073,
       "url": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
       "description": "汇总并指引 Remotion 视频制作相关技能。",
       "descriptionOriginal": "Router for all Remotion skills",
@@ -63,15 +63,15 @@
       },
       "rankChange": {
         "status": "compared",
-        "delta": 2,
-        "previousRank": 5
+        "delta": 0,
+        "previousRank": 3
       }
     },
     {
       "name": "remotion-captions",
       "source": "remotion-dev/skills",
       "weeklyInstalls": 50384,
-      "totalInstalls": 629148,
+      "totalInstalls": 635170,
       "url": "https://skills.sh/remotion-dev/skills/remotion-captions",
       "description": "转录、显示字幕和动画字幕",
       "descriptionOriginal": "Transcribing, displaying and animating captions",
@@ -82,14 +82,16 @@
         "url": "https://skills.sh/remotion-dev/skills/remotion-captions"
       },
       "rankChange": {
-        "status": "new"
+        "status": "compared",
+        "delta": 0,
+        "previousRank": 4
       }
     },
     {
       "name": "microsoft-foundry",
       "source": "microsoft/azure-skills",
       "weeklyInstalls": 43016,
-      "totalInstalls": 938431,
+      "totalInstalls": 945294,
       "url": "https://skills.sh/microsoft/azure-skills/microsoft-foundry",
       "description": "端到端构建、部署、评估、优化、微调和管理 Microsoft Foundry 代理、模型和资源。",
       "descriptionOriginal": "Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agents, models, and resources end to end.",
@@ -101,15 +103,15 @@
       },
       "rankChange": {
         "status": "compared",
-        "delta": -2,
-        "previousRank": 3
+        "delta": 0,
+        "previousRank": 5
       }
     },
     {
       "name": "azure-ai",
       "source": "microsoft/azure-skills",
       "weeklyInstalls": 42971,
-      "totalInstalls": 927385,
+      "totalInstalls": 934243,
       "url": "https://skills.sh/microsoft/azure-skills/azure-ai",
       "description": "构建 Azure AI 搜索、语音、文档智能、内容理解、翻译器、语言、视觉、人脸、内容安全和 OpenAI 应用程序并对其进行故障排除。",
       "descriptionOriginal": "Build and troubleshoot Azure AI Search, Speech, Document Intelligence, Content Understanding, Translator, Language, Vision, Face, Content Safety, and OpenAI apps.",
@@ -121,15 +123,15 @@
       },
       "rankChange": {
         "status": "compared",
-        "delta": -2,
-        "previousRank": 4
+        "delta": 0,
+        "previousRank": 6
       }
     },
     {
       "name": "frontend-design",
       "source": "anthropics/skills",
       "weeklyInstalls": 29966,
-      "totalInstalls": 1280441,
+      "totalInstalls": 1283831,
       "url": "https://skills.sh/anthropics/skills/frontend-design",
       "description": "在构建新 UI 或重塑现有 UI 时提供独特、有意的视觉设计指南。",
       "descriptionOriginal": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
@@ -150,7 +152,7 @@
       "name": "web-design-guidelines",
       "source": "vercel-labs/agent-skills",
       "weeklyInstalls": 26273,
-      "totalInstalls": 1005768,
+      "totalInstalls": 1008857,
       "url": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines",
       "description": "检查 UI 代码是否符合 Web 界面指南。",
       "descriptionOriginal": "Review UI code for Web Interface Guidelines compliance.",
@@ -170,46 +172,10 @@
   ],
   "community": [
     {
-      "name": "react-best-practices",
-      "source": "vercel-react-kit.surge.sh",
-      "weeklyInstalls": 184251,
-      "totalInstalls": 214602,
-      "url": "https://skills.sh/site/vercel-react-kit.surge.sh/react-best-practices",
-      "description": "整理 React 在 Next.js 和 Vercel 项目中的常用开发模式与实践建议。",
-      "descriptionOriginal": "Production engineering guide, patterns, and best practices for react best practices in React, Next.js & Vercel.",
-      "cost": {
-        "kind": "unknown",
-        "label": "费用待核实",
-        "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/vercel-react-kit.surge.sh/react-best-practices"
-      },
-      "rankChange": {
-        "status": "new"
-      }
-    },
-    {
-      "name": "nextjs-app-router-patterns",
-      "source": "vercel-react-kit.surge.sh",
-      "weeklyInstalls": 184176,
-      "totalInstalls": 210057,
-      "url": "https://skills.sh/site/vercel-react-kit.surge.sh/nextjs-app-router-patterns",
-      "description": "介绍在 Next.js 项目中使用 App Router 组织页面路由的常见做法。",
-      "descriptionOriginal": "Production engineering guide, patterns, and best practices for nextjs app router patterns in React, Next.js & Vercel.",
-      "cost": {
-        "kind": "unknown",
-        "label": "费用待核实",
-        "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/vercel-react-kit.surge.sh/nextjs-app-router-patterns"
-      },
-      "rankChange": {
-        "status": "new"
-      }
-    },
-    {
       "name": "ai-video-generation",
       "source": "beltsh/superpowers",
       "weeklyInstalls": 181593,
-      "totalInstalls": 943894,
+      "totalInstalls": 966698,
       "url": "https://skills.sh/beltsh/superpowers/ai-video-generation",
       "description": "通过 inference.sh CLI 使用 Google Veo、Seedance 2.5、Kling、HappyHorse、Wan、Grok 和 40 多个模型生成 AI 视频。",
       "descriptionOriginal": "Generate AI videos with Google Veo, Seedance 2.5, Kling, HappyHorse, Wan, Grok and 40+ models via inference.sh CLI.",
@@ -221,15 +187,15 @@
       },
       "rankChange": {
         "status": "compared",
-        "delta": -2,
-        "previousRank": 1
+        "delta": 2,
+        "previousRank": 3
       }
     },
     {
       "name": "ai-image-generation",
       "source": "beltsh/superpowers",
       "weeklyInstalls": 181499,
-      "totalInstalls": 943443,
+      "totalInstalls": 966242,
       "url": "https://skills.sh/beltsh/superpowers/ai-image-generation",
       "description": "通过 inference.sh CLI 使用 GPT-Image-2.6、FLUX、Gemini、Grok、Seedream、Reve 和 50 多个模型生成 AI 图像。",
       "descriptionOriginal": "Generate AI images with GPT-Image-2.6, FLUX, Gemini, Grok, Seedream, Reve and 50+ models via inference.sh CLI.",
@@ -241,82 +207,119 @@
       },
       "rankChange": {
         "status": "compared",
-        "delta": -2,
-        "previousRank": 2
+        "delta": 2,
+        "previousRank": 4
       }
     },
     {
-      "name": "shadcn-ui",
-      "source": "shadcn-tokens-ui.surge.sh",
-      "weeklyInstalls": 146245,
-      "totalInstalls": 176527,
-      "url": "https://skills.sh/site/shadcn-tokens-ui.surge.sh/shadcn-ui",
-      "description": "介绍如何结合 Tailwind CSS 和设计变量，在项目中使用 shadcn/ui 组件。",
-      "descriptionOriginal": "Production engineering guide, patterns, and best practices for shadcn ui in shadcn/ui, Tailwind CSS & Design Tokens.",
+      "name": "design-mobile-apps",
+      "source": "designed-by-ai/skills",
+      "weeklyInstalls": 118650,
+      "totalInstalls": 2118215,
+      "url": "https://skills.sh/designed-by-ai/skills/design-mobile-apps",
+      "description": "用 Sleek 设计移动应用界面、编辑已有项目，并将设计实现为 React Native 或 HTML。",
+      "descriptionOriginal": "Design mobile app screens with Sleek, edit Sleek projects, and implement their designs in React Native or HTML.",
       "cost": {
-        "kind": "unknown",
-        "label": "费用待核实",
-        "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/shadcn-tokens-ui.surge.sh/shadcn-ui"
+        "kind": "subscription",
+        "label": "试用后需订阅",
+        "note": "Sleek 提供一次性试用额度；持续使用 API 和 Agent 功能需 Pro 或 Team 计划，并消耗额度。",
+        "url": "https://sleek.design/pricing",
+        "checkedAt": "2026-09-22"
       },
       "rankChange": {
         "status": "new"
       }
     },
     {
-      "name": "tailwind-design-system",
-      "source": "shadcn-tokens-ui.surge.sh",
-      "weeklyInstalls": 145946,
-      "totalInstalls": 173601,
-      "url": "https://skills.sh/site/shadcn-tokens-ui.surge.sh/tailwind-design-system",
-      "description": "用 Tailwind 的主题变量、容器查询和自适应字号搭建设计系统。",
-      "descriptionOriginal": "Structure utility-first design systems with @theme tokens, container queries, and fluid typographic scales.",
+      "name": "hyperframes",
+      "source": "heygen-com/hyperframes",
+      "weeklyInstalls": 72602,
+      "totalInstalls": 1984478,
+      "url": "https://skills.sh/heygen-com/hyperframes/hyperframes",
+      "description": "用 HTML 制作、编辑和渲染视频，可加入动态图表、地图、标题卡、字幕和叠加画面。",
+      "descriptionOriginal": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays.",
       "cost": {
         "kind": "unknown",
         "label": "费用待核实",
         "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/shadcn-tokens-ui.surge.sh/tailwind-design-system"
+        "url": "https://skills.sh/heygen-com/hyperframes/hyperframes"
       },
       "rankChange": {
         "status": "new"
       }
     },
     {
-      "name": "ai-avatar-video",
-      "source": "ai-video-gen-kit.surge.sh",
-      "weeklyInstalls": 143982,
-      "totalInstalls": 168957,
-      "url": "https://skills.sh/site/ai-video-gen-kit.surge.sh/ai-avatar-video",
-      "description": "用音频驱动数字人视频，按发音对齐口型并调整肢体动作节奏。",
-      "descriptionOriginal": "Frame-accurate audio-driven avatar video synthesis, phoneme lip-sync alignment, and natural gesture pacing.",
+      "name": "ui-taste",
+      "source": "uizze.sh",
+      "weeklyInstalls": 70883,
+      "totalInstalls": 1260801,
+      "url": "https://skills.sh/site/uizze.sh/ui-taste",
+      "description": "指导 AI 选择界面布局、梳理视觉层级和打磨细节，减少千篇一律的模板感。",
+      "descriptionOriginal": "Stop shipping the same AI slop.",
       "cost": {
         "kind": "unknown",
         "label": "费用待核实",
         "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/ai-video-gen-kit.surge.sh/ai-avatar-video"
+        "url": "https://skills.sh/site/uizze.sh/ui-taste"
       },
       "rankChange": {
         "status": "new"
       }
     },
     {
-      "name": "image-to-video",
-      "source": "ai-video-gen-kit.surge.sh",
-      "weeklyInstalls": 143941,
-      "totalInstalls": 158196,
-      "url": "https://skills.sh/site/ai-video-gen-kit.surge.sh/image-to-video",
-      "description": "把静态图片转成视频，通过控制画面视差和镜头运动营造空间感。",
-      "descriptionOriginal": "Transform static frames into cinematic video sequences with controlled parallax, lens motion, and zero morphing artifacts.",
+      "name": "hyperframes-cli",
+      "source": "heygen-com/hyperframes",
+      "weeklyInstalls": 70543,
+      "totalInstalls": 2008796,
+      "url": "https://skills.sh/heygen-com/hyperframes/hyperframes-cli",
+      "description": "通过 HyperFrames 命令行创建视频项目、检查画帧、编辑时间线、预览、渲染和分享视频。",
+      "descriptionOriginal": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
       "cost": {
         "kind": "unknown",
         "label": "费用待核实",
         "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
-        "url": "https://skills.sh/site/ai-video-gen-kit.surge.sh/image-to-video"
+        "url": "https://skills.sh/heygen-com/hyperframes/hyperframes-cli"
+      },
+      "rankChange": {
+        "status": "new"
+      }
+    },
+    {
+      "name": "uizze-ui",
+      "source": "uizze/uizze",
+      "weeklyInstalls": 41756,
+      "totalInstalls": 461904,
+      "url": "https://skills.sh/uizze/uizze/uizze-ui",
+      "description": "使用 Uizze 官方技能搭建界面，改进交互和用户体验。",
+      "descriptionOriginal": "The official Uizze skill for building and improving UI/UX.",
+      "cost": {
+        "kind": "unknown",
+        "label": "费用待核实",
+        "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
+        "url": "https://skills.sh/uizze/uizze/uizze-ui"
+      },
+      "rankChange": {
+        "status": "new"
+      }
+    },
+    {
+      "name": "grilling",
+      "source": "mattpocock/skills",
+      "weeklyInstalls": 37176,
+      "totalInstalls": 1317152,
+      "url": "https://skills.sh/mattpocock/skills/grilling",
+      "description": "围绕计划、决策或想法连续追问，帮助你厘清假设和细节。",
+      "descriptionOriginal": "Grill the user relentlessly about a plan, decision, or idea.",
+      "cost": {
+        "kind": "unknown",
+        "label": "费用待核实",
+        "note": "该来源的收费依赖尚未核实，不能据此判断为免费。",
+        "url": "https://skills.sh/mattpocock/skills/grilling"
       },
       "rankChange": {
         "status": "new"
       }
     }
   ],
-  "rankComparedAt": "2026-12-21T08:12:35+08:00"
+  "rankComparedAt": "2026-12-21T12:20:19+08:00"
 }

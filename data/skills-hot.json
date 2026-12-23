@@ -73,7 +73,7 @@
       "weeklyInstalls": 50384,
       "totalInstalls": 641886,
       "url": "https://skills.sh/remotion-dev/skills/remotion-captions",
-      "description": "添加标题并设置样式",
+      "description": "为 Remotion 视频添加字幕，设置字幕的显示样式。",
       "descriptionOriginal": "Add and style captions",
       "cost": {
         "kind": "unknown",
@@ -255,7 +255,7 @@
       "weeklyInstalls": 22933,
       "totalInstalls": 927798,
       "url": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend",
-      "description": "Itskill v2，反倾斜前端技能。",
+      "description": "用 TasteSkill v2 选择前端页面的布局、字体和配色，减少 AI 生成界面的模板感。",
       "descriptionOriginal": "tasteskill v2, the anti-slop frontend skill.",
       "cost": {
         "kind": "unknown",
